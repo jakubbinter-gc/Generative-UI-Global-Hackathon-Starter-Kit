@@ -25,13 +25,20 @@ const agent = new LangGraphAgent({
   },
 });
 
+const storyAgent = new LangGraphAgent({
+  deploymentUrl:
+    process.env.LANGGRAPH_DEPLOYMENT_URL ?? "http://localhost:8123",
+  graphId: "story",
+  langsmithApiKey: process.env.LANGSMITH_API_KEY ?? "",
+});
+
 const app = createCopilotEndpoint({
   basePath: "/api/copilotkit",
   runtime: new CopilotRuntime({
     intelligence,
     identifyUser: () => ({ id: "default", name: "Hackathon User" }),
     licenseToken: process.env.COPILOTKIT_LICENSE_TOKEN,
-    agents: { default: agent },
+    agents: { default: agent, story: storyAgent },
     openGenerativeUI: true,
     a2ui: { injectA2UITool: false },
     mcpApps: {

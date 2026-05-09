@@ -2,6 +2,6 @@
   "python_version": "3.11",
   "dependencies": ["."],
   "package_manager": "uv",
-  "graphs": { "default": "./main.py:graph" },
+  "graphs": { "default": "./main.py:graph", "story": "./main.py:story_graph" },
   "env": ".env"
 }

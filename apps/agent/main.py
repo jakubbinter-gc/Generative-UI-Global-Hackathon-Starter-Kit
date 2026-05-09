@@ -30,6 +30,7 @@ from src.lead_store import boot_status as _lead_store_boot_status
 from src.notion_tools import load_notion_tools
 from src.prompts import build_system_prompt
 from src.runtime import build_graph
+from src.story_prompt import STORY_SYSTEM_PROMPT
 
 
 # Load .env early so GEMINI_API_KEY / NOTION_TOKEN / ANTHROPIC_API_KEY are visible.
@@ -106,6 +107,14 @@ graph = build_graph(
     "noop" if _use_noop else _AGENT_RUNTIME,
     tools=backend_tools,
     system_prompt=SYSTEM_PROMPT,
+)
+
+# Story-Doctor graph — separate agent for the /story route. No backend tools,
+# different system prompt. The frontend wires this via agentId="story".
+story_graph = build_graph(
+    "noop" if _use_noop else _AGENT_RUNTIME,
+    tools=[],
+    system_prompt=STORY_SYSTEM_PROMPT,
 )
 
 
